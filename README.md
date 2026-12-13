@@ -9,7 +9,7 @@ Aplikasi Android untuk mencoret layar di atas aplikasi apa pun, mirip fitur kuas
 - Slider ukuran selalu tampil di toolbar. Di mode pena atau panah, slider mengatur ketebalan garis berikutnya. Di mode pilih, slider memperbesar atau mengecilkan coretan, panah, atau hero yang dipilih
 - Alat pilih: sentuh objek lalu geser untuk memindahkannya
 - Warna cepat putih (default) dan kuning di samping slider, plus palet warna lengkap, undo, redo, hapus semua
-- Screenshot hasil coretan, tersimpan di Galeri (`Pictures/SarjanaDrawer`)
+- Tanpa tangkap layar dan tanpa pop up izin rekam layar, jadi bisa dipakai bersama TikTok Live atau aplikasi lain yang memakai tangkap layar
 - Toolbar 3 baris yang ringkas, bisa digeser ke mana saja dengan menyeret bagian toolbar mana pun (selain slider)
 - Tampilan bergaya iOS: monokrom, transparan seperti kaca, kartu modular
 
@@ -54,13 +54,12 @@ Kalau pakai Android Studio: buka folder proyek ini, lalu **Build > Build APK(s)*
 ## Cara pakai
 
 1. Buka aplikasi, tekan **Aktifkan bubble**.
-2. Beri izin "Tampilkan di atas aplikasi lain", izin notifikasi, dan izin rekam layar (pilih **Seluruh layar** jika ditanya).
+2. Beri izin "Tampilkan di atas aplikasi lain" dan izin notifikasi.
 3. Sentuh bubble untuk masuk mode coret. Bubble disembunyikan selama mode coret.
-4. Toolbar baris 1: warna cepat putih dan kuning, slider ukuran. Baris 2: pena, panah, pilih/geser, hero (ikon Archer Queen), palet warna. Baris 3: undo, redo, screenshot, hapus semua, tutup.
+4. Toolbar baris 1: warna cepat putih dan kuning, slider ukuran. Baris 2: pena, panah, pilih/geser, hero (ikon Archer Queen), palet warna. Baris 3: undo, redo, hapus semua, tutup. Untuk screenshot, pakai tombol bawaan HP.
 5. Tombol tutup keluar dari mode coret (coretan dihapus) dan bubble muncul lagi. Matikan bubble dari aplikasi atau dari tombol **Matikan** di notifikasi.
 
 ## Catatan
 
 - Efek blur kaca sungguhan tidak tersedia untuk jendela overlay di Android, jadi efek kaca dibuat dengan warna transparan dan garis tepi tipis.
-- Screenshot ikut menangkap coretan dan hero. Toolbar disembunyikan sebentar saat mengambil gambar.
 - Minimal Android 10 (API 29).
