@@ -19,13 +19,12 @@ import kotlin.math.hypot
  * Toolbar 3 baris bergaya iOS monokrom:
  *  baris 1: warna cepat (putih, kuning) + slider ukuran
  *  baris 2: pena, panah, pilih, hero (ikon Archer Queen), warna
- *  baris 3: undo, redo, screenshot, hapus semua, tutup
+ *  baris 3: undo, redo, hapus semua, tutup
  * Digeser dengan menyeret bagian toolbar mana pun (selain slider).
  */
 class ToolbarView(
     ctx: Context,
     private val draw: DrawView,
-    private val onShot: () -> Unit,
     private val onClose: () -> Unit,
     private val onMove: (Float, Float) -> Unit
 ) : LinearLayout(ctx) {
@@ -65,7 +64,6 @@ class ToolbarView(
 
     private val btnUndo = icon(R.drawable.ic_undo, "Undo") { draw.undo() }
     private val btnRedo = icon(R.drawable.ic_redo, "Redo") { draw.redo() }
-    private val btnShot = icon(R.drawable.ic_camera, "Screenshot") { onShot() }
     private val btnTrash = icon(R.drawable.ic_trash, "Hapus semua") { draw.clearAll() }
     private val btnClose = icon(R.drawable.ic_close, "Tutup") { onClose() }
 
@@ -98,7 +96,7 @@ class ToolbarView(
         addView(sliderRow)
         addView(panelHost, LayoutParams(d(widthDp), LayoutParams.WRAP_CONTENT))
         addView(row(btnPen, btnArrow, btnSelect, btnHero, btnColor))
-        addView(row(btnUndo, btnRedo, btnShot, btnTrash, btnClose))
+        addView(row(btnUndo, btnRedo, btnTrash, btnClose))
 
         draw.onToolChanged = { refreshTools() }
         draw.onHistoryChanged = { refreshHistory() }

@@ -5,7 +5,6 @@ import android.app.Activity
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Typeface
-import android.media.projection.MediaProjectionManager
 import android.net.Uri
 import android.os.Build
 import android.os.Handler
@@ -22,32 +21,12 @@ import android.widget.Toast
 class MainActivity : Activity() {
 
     companion object {
-        private const val REQ_CAPTURE = 1001
         private const val REQ_NOTIF = 1002
-        const val ACTION_REQUEST_CAPTURE = "com.mujib.sarjanadrawer.REQUEST_CAPTURE"
     }
 
     private val ui = Handler(Looper.getMainLooper())
     // Tanda keadaan yang terakhir digambar; onResume hanya membangun ulang UI bila berubah.
     private var lastSignature: String? = null
-
-    override fun onCreate(savedInstanceState: android.os.Bundle?) {
-        super.onCreate(savedInstanceState)
-        handleIntentAction(intent)
-    }
-
-    override fun onNewIntent(intent: Intent?) {
-        super.onNewIntent(intent)
-        setIntent(intent)
-        handleIntentAction(intent)
-    }
-
-    private fun handleIntentAction(intent: Intent?) {
-        if (intent?.action == ACTION_REQUEST_CAPTURE) {
-            intent.action = null
-            requestCapture()
-        }
-    }
 
     override fun onResume() {
         super.onResume()
@@ -64,8 +43,7 @@ class MainActivity : Activity() {
         Settings.canDrawOverlays(this),
         OverlayService.running,
         Stats.get(this, Stats.STROKES),
-        Stats.get(this, Stats.HEROES),
-        Stats.get(this, Stats.SHOTS)
+        Stats.get(this, Stats.HEROES)
     ).joinToString("|")
 
     // ---------- UI (iOS, monokrom, kartu modular) ----------
@@ -149,7 +127,7 @@ class MainActivity : Activity() {
                     Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName"))
                 )
             },
-            tile("Screenshot tersimpan", Stats.get(this, Stats.SHOTS).toString())
+            tile("Coretan dan panah", Stats.get(this, Stats.STROKES).toString())
         ))
 
         val stats = card()
@@ -165,7 +143,6 @@ class MainActivity : Activity() {
         }
         stat("Coretan dan panah", Stats.get(this, Stats.STROKES))
         stat("Hero ditaruh", Stats.get(this, Stats.HEROES))
-        stat("Screenshot", Stats.get(this, Stats.SHOTS))
         stats.addView(srow)
         val sl = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
         sl.setMargins(0, dp(5f), 0, dp(5f))
@@ -190,7 +167,7 @@ class MainActivity : Activity() {
         bl.setMargins(0, dp(16f), 0, dp(8f))
         col.addView(btn, bl)
 
-        col.addView(label("Setelah aktif, sentuh bubble untuk mulai mencoret. Izin screenshot hanya diminta saat tombol screenshot digunakan.", 12f, c(R.color.ink2)))
+        col.addView(label("Setelah aktif, sentuh bubble untuk mulai mencoret.", 12f, c(R.color.ink2)))
         return scroll
     }
 
@@ -219,29 +196,6 @@ class MainActivity : Activity() {
     private fun startOverlay() {
         startForegroundService(Intent(this, OverlayService::class.java))
         moveTaskToBack(true)
-    }
-
-    private fun requestCapture() {
-        val mpm = getSystemService(MediaProjectionManager::class.java)
-        @Suppress("DEPRECATION")
-        startActivityForResult(mpm.createScreenCaptureIntent(), REQ_CAPTURE)
-    }
-
-    @Deprecated("Deprecated in Java")
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        super.onActivityResult(requestCode, resultCode, data)
-        if (requestCode != REQ_CAPTURE) return
-        if (resultCode == RESULT_OK && data != null) {
-            val serviceIntent = Intent(this, OverlayService::class.java).apply {
-                putExtra(OverlayService.EXTRA_CODE, resultCode)
-                putExtra(OverlayService.EXTRA_DATA, data)
-            }
-            startService(serviceIntent)
-            moveTaskToBack(true)
-        } else {
-            Toast.makeText(this, "Izin screenshot tidak diberikan. Fitur coret layar tetap aktif.", Toast.LENGTH_LONG).show()
-            setContentView(buildUi())
-        }
     }
 
     private fun deactivate() {

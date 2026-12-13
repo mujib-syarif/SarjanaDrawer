@@ -47,12 +47,6 @@ class DrawView(ctx: Context) : View(ctx) {
             invalidate()
         }
 
-    var capturing: Boolean = false
-        set(value) {
-            field = value
-            invalidate()
-        }
-
     private val selPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
         strokeWidth = ctx.dpf(1.5f)
@@ -69,7 +63,7 @@ class DrawView(ctx: Context) : View(ctx) {
 
     override fun onDraw(canvas: Canvas) {
         for (item in items) item.draw(canvas)
-        if (showSelection && !capturing) {
+        if (showSelection) {
             val s = selected
             if (s != null) {
                 val b = RectF(s.bounds())

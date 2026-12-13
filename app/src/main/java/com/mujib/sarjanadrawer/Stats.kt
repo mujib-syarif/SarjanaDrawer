@@ -5,7 +5,6 @@ import android.content.Context
 object Stats {
     const val STROKES = "strokes"
     const val HEROES = "heroes_placed"
-    const val SHOTS = "screenshots"
 
     private fun prefs(c: Context) = c.getSharedPreferences("stats", Context.MODE_PRIVATE)
 
